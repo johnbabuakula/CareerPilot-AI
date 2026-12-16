@@ -28,17 +28,19 @@ COOKIE_SECURE = (
     os.getenv("COOKIE_SECURE", "false").lower() == "true"
 )
 
+COOKIE_SAMESITE = "none" if COOKIE_SECURE else "lax"
+
 COOKIE_SETTINGS = {
     "httponly": True,
     "secure": COOKIE_SECURE,
-    "samesite": "lax",
+    "samesite": COOKIE_SAMESITE,
     "path": "/"
 }
 
 CSRF_COOKIE_SETTINGS = {
     "httponly": True,
     "secure": COOKIE_SECURE,
-    "samesite": "lax",
+    "samesite": COOKIE_SAMESITE,
     "path": "/"
 }
 
@@ -131,7 +133,6 @@ def login_user(
         data={"sub": str(user.id)}
     )
 
-    # Rotate the CSRF token after successful login
     csrf_token = generate_csrf_token()
 
     response.set_cookie(
