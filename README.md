@@ -1,23 +1,30 @@
-
 # CareerPilot AI 🚀
 
-### AI-Powered Job Search & Career Management Platform
+### A Full-Stack Job Search & Career Management Platform
 
-CareerPilot AI is a full-stack web application designed to help job seekers organize their job search, analyze resumes against job descriptions, prepare for interviews, manage reminders, and track career progress through analytics.
+CareerPilot AI is a full-stack web application that helps job seekers organize and manage their career journey in one place.
 
-The platform brings essential job-search activities together in one place with secure authentication and an interactive dashboard.
+It provides tools to track job applications, analyze resumes against job descriptions, prepare for interviews, manage important reminders, and monitor job-search progress through analytics.
+
+The project demonstrates full-stack development using React, FastAPI, PostgreSQL, secure authentication, REST APIs, and cloud deployment.
+
+**Live Demo:** https://careerpilot-frontend-8dct.onrender.com
+
+**Backend API:** https://careerpilot-backend-jnhq.onrender.com
+
+**GitHub Repository:** https://github.com/johnbabuakula/CareerPilot-AI
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
-### 1. User Authentication
+### 1. Secure User Authentication
 - User registration and login
-- Secure password hashing
+- Secure password hashing using Argon2
 - JWT-based authentication
 - HttpOnly cookie-based sessions
 - CSRF protection
-- Protected routes and user-specific data
+- Protected routes and user-specific data access
 
 ### 2. Job Application Tracker
 - Create, view, update, and delete job applications
@@ -29,36 +36,60 @@ The platform brings essential job-search activities together in one place with s
   - Selected
   - Rejected
 - Search and filter applications
-- Kanban-style status management
+- List and Kanban board views
+- Update application statuses directly
 
 ### 3. Resume Analyzer
 - Upload PDF resumes
 - Extract resume text
-- Compare resume skills with job descriptions
+- Compare resume skills against job descriptions
 - Calculate skill match percentage
 - Identify missing skills
 - Provide skill improvement suggestions
 
-### 4. Interview Assistant
+### 4. Interview Preparation Assistant
 - Prepare for interviews based on job roles and topics
 - Generate questions from predefined question banks
 - Submit interview answers
 - Receive basic answer feedback
-- Save interview sessions
+- Save interview preparation sessions
 
-### 5. Career Analytics
+### 5. Career Analytics Dashboard
 - Track total job applications
 - View application status breakdown
-- Monitor application conversion statistics
+- Monitor application statistics
 - Analyze monthly application trends
 - Review company-wise application activity
 
 ### 6. Smart Reminders
-- Create interview and follow-up reminders
-- Set deadlines
+- Create interview reminders
+- Set application deadlines
+- Schedule follow-up reminders
 - Update and delete reminders
 - Track completed and pending tasks
 - Identify overdue reminders
+
+---
+
+## 📸 Application Screenshots
+
+### Dashboard
+![CareerPilot AI Dashboard](docs/screenshots/dashboard.png)
+
+### My Applications
+![Job Application Tracker](docs/screenshots/applications.png)
+
+### Resume Analyzer
+![Resume Analyzer](docs/screenshots/resume-analyzer.png)
+
+### Interview Preparation
+![Interview Preparation](docs/screenshots/interview-prep.png)
+
+### Reminders
+![Smart Reminders](docs/screenshots/reminders.png)
+
+### Analytics
+![Career Analytics](docs/screenshots/analytics.png)
 
 ---
 
@@ -69,20 +100,60 @@ The platform brings essential job-search activities together in one place with s
 | Frontend | React 19, JavaScript |
 | Frontend Tooling | Vite 8 |
 | Routing | React Router |
+| Styling | CSS |
 | Backend | Python, FastAPI |
-| Database | MySQL |
+| Database | PostgreSQL (Neon) |
 | ORM | SQLAlchemy |
 | Authentication | JWT, HttpOnly Cookies |
 | Password Security | pwdlib, Argon2 |
-| CSRF Protection | Signed CSRF Tokens |
+| CSRF Protection | CSRF Tokens |
 | PDF Processing | pypdf |
-| API Testing | FastAPI TestClient |
-| Automated Testing | Pytest |
+| Testing | Pytest, FastAPI TestClient |
 | Version Control | Git, GitHub |
+| Frontend Hosting | Render |
+| Backend Hosting | Render |
+| Database Hosting | Neon PostgreSQL |
 
 ---
 
-## 🏗️ Project Architecture
+## 🏗️ System Architecture
+
+CareerPilot AI follows a frontend-backend architecture.
+
+```text
+                  USER
+                    |
+                    v
+          React Frontend (Vite)
+                    |
+                    v
+             REST API Requests
+                    |
+                    v
+             FastAPI Backend
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+       Auth     Application  Resume
+       Router    Router     Analyzer
+          |
+          +---------+---------+
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+       Interview  Reminders  Analytics
+       Router     Router
+                    |
+                    v
+              SQLAlchemy ORM
+                    |
+                    v
+            Neon PostgreSQL
+```
+
+### Project Folder Structure
 
 ```text
 CareerPilot-AI/
@@ -90,10 +161,6 @@ CareerPilot-AI/
 ├── backend/
 │   ├── app/
 │   │   ├── core/
-│   │   │   ├── csrf.py
-│   │   │   ├── dependencies.py
-│   │   │   └── jwt.py
-│   │   │
 │   │   ├── database/
 │   │   ├── models/
 │   │   ├── routers/
@@ -115,13 +182,39 @@ CareerPilot-AI/
 │   │
 │   └── package.json
 │
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── applications.png
+│       ├── resume-analyzer.png
+│       ├── interview-prep.png
+│       ├── reminders.png
+│       └── analytics.png
+│
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation and Setup
+## 🚀 Live Deployment
+
+The application is deployed using the following services:
+
+| Component | Platform |
+|---|---|
+| Frontend | Render |
+| Backend API | Render |
+| Database | Neon PostgreSQL |
+| Source Code | GitHub |
+
+**Live Application:** https://careerpilot-frontend-8dct.onrender.com
+
+**API Documentation:** https://careerpilot-backend-jnhq.onrender.com/docs
+
+---
+
+## ⚙️ Local Installation and Setup
 
 ### Prerequisites
 
@@ -129,7 +222,7 @@ Install the following:
 
 - Python
 - Node.js and npm
-- MySQL Server
+- PostgreSQL or a Neon PostgreSQL account
 - Git
 
 ### 1. Clone the Repository
@@ -142,13 +235,13 @@ cd CareerPilot-AI
 
 ### 2. Backend Setup
 
-Navigate to the backend:
+Navigate to the backend directory:
 
 ```bash
 cd backend
 ```
 
-Create a Python virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv venv
@@ -168,24 +261,15 @@ pip install -r requirements.txt
 
 ### 3. Database Configuration
 
-Start your MySQL server and create a database:
-
-```sql
-CREATE DATABASE careerpilot;
-```
-
 Create a `.env` file inside the `backend/` directory.
 
-Add the following configuration:
+Configure your database connection and application settings:
 
 ```env
-DB_USER=your_mysql_username
-DB_PASSWORD=your_mysql_password
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=careerpilot
+DATABASE_URL=your_postgresql_connection_string
 
 SECRET_KEY=your_secure_random_secret_key
+
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
@@ -194,11 +278,15 @@ COOKIE_SECURE=false
 FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
-Replace the placeholder values with your local configuration.
+Replace the placeholder values with your actual configuration.
 
-Generate a strong secret key and never commit your actual `.env` file.
+For local development, configure the database URL supported by the application. Never commit your actual `.env` file or expose database credentials.
 
-Ensure database tables are initialized using the database initialization module provided in the project.
+Initialize the database using the project's database initialization module:
+
+```bash
+python -m app.database.init_db
+```
 
 ### 4. Start the Backend Server
 
@@ -230,6 +318,12 @@ Install dependencies:
 npm install
 ```
 
+Configure the backend API address if required using the frontend environment variable:
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
 Start the development server:
 
 ```bash
@@ -240,39 +334,33 @@ Frontend URL:
 
 http://localhost:5173
 
-The frontend uses `http://localhost:8000` as its default API URL.
-
-Configure `VITE_API_URL` if you use a different backend address.
-
 ---
 
 ## 🧪 Testing
 
-The backend includes automated tests for:
+The backend includes automated tests covering:
 
-- Authentication
-- Job applications
+- User authentication
+- Job application management
 - Interview sessions
-- Reminders
+- Reminder management
 - Resume analysis
-- PDF parsing
+- PDF processing
 
-Run the complete test suite:
+Run the test suite from the `backend/` directory:
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-### Test Results
-
-**57 tests passed successfully.**
+**Last reported test result: 57 tests passed successfully.**
 
 ---
 
 ## 🔐 Security Features
 
-- Secure password hashing
-- JWT authentication
+- Argon2 password hashing
+- JWT-based authentication
 - HttpOnly authentication cookies
 - CSRF token validation
 - Origin and Referer validation
@@ -285,22 +373,22 @@ python -m pytest tests/ -v
 ## 🎯 Project Objectives
 
 - Simplify job application management.
-- Help candidates identify missing skills.
+- Help candidates identify missing resume skills.
 - Improve interview preparation.
 - Organize interviews and job-search deadlines.
 - Provide insights into job-search progress.
-- Demonstrate practical full-stack development skills.
+- Demonstrate practical full-stack software development skills.
 
 ---
 
-## 🚀 Future Enhancements
+## 🔮 Future Enhancements
 
 - LLM-powered resume feedback
-- AI-based interview evaluation
+- More advanced AI-based interview evaluation
 - Personalized learning recommendations
 - Email notifications for reminders
-- Advanced career analytics
-- Cloud deployment
+- Advanced career analytics and reporting
+- Additional integrations with job portals
 
 ---
 
@@ -311,10 +399,9 @@ python -m pytest tests/ -v
 B.Tech – Artificial Intelligence and Machine Learning  
 SRKR Engineering College
 
-GitHub: [johnbabuakula](https://github.com/johnbabuakula)
-
-Project Repository:  
-https://github.com/johnbabuakula/CareerPilot-AI
+- GitHub: https://github.com/johnbabuakula
+- Project: https://github.com/johnbabuakula/CareerPilot-AI
+- Live Demo: https://careerpilot-frontend-8dct.onrender.com
 
 ---
 
