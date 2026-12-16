@@ -18,13 +18,13 @@ function Applications() {
   const [editingId, setEditingId] = useState(null)
 
   const [searchTerm, setSearchTerm] = useState('')
-  const [filterStatus, setFilterStatus] = useState('All')
+  const [filterStatus, setFilterStatus] = useState('')
   const [viewMode, setViewMode] = useState('list')
   const [updatingId, setUpdatingId] = useState(null)
 
   const [company, setCompany] = useState('')
   const [role, setRole] = useState('')
-  const [status, setStatus] = useState('Applied')
+  const [status, setStatus] = useState('')
   const [date, setDate] = useState('')
   const [description, setDescription] = useState('')
 
@@ -58,7 +58,9 @@ function Applications() {
       .includes(searchTerm.toLowerCase())
 
     const matchesStatus =
-      filterStatus === 'All' || app.status === filterStatus
+      filterStatus === '' ||
+      filterStatus === 'All' ||
+      app.status === filterStatus
 
     return matchesSearch && matchesStatus
   })
@@ -67,7 +69,7 @@ function Applications() {
   function resetForm() {
     setCompany('')
     setRole('')
-    setStatus('Applied')
+    setStatus('')
     setDate('')
     setDescription('')
     setEditingId(null)
@@ -257,9 +259,16 @@ function Applications() {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
+            required
           >
+            <option value="" disabled>
+              Select application status
+            </option>
+
             {STATUSES.map((item) => (
-              <option key={item}>{item}</option>
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
           </select>
 
@@ -340,9 +349,16 @@ function Applications() {
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
           >
+            <option value="" disabled>
+              Select status filter
+            </option>
+
             <option value="All">All Statuses</option>
+
             {STATUSES.map((item) => (
-              <option key={item}>{item}</option>
+              <option key={item} value={item}>
+                {item}
+              </option>
             ))}
           </select>
 
@@ -445,7 +461,9 @@ function Applications() {
                             }
                           >
                             {STATUSES.map((item) => (
-                              <option key={item}>{item}</option>
+                              <option key={item} value={item}>
+                                {item}
+                              </option>
                             ))}
                           </select>
 

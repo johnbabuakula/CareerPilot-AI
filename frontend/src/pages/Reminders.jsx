@@ -10,12 +10,12 @@ function Reminders() {
   const [updatingId, setUpdatingId] = useState(null)
   const [deletingId, setDeletingId] = useState(null)
   const [error, setError] = useState('')
-  const [filter, setFilter] = useState('All')
+  const [filter, setFilter] = useState('')
   const [editingId, setEditingId] = useState(null)
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
-  const [reminderType, setReminderType] = useState('Interview')
+  const [reminderType, setReminderType] = useState('')
   const [reminderDate, setReminderDate] = useState('')
 
   useEffect(() => {
@@ -49,7 +49,7 @@ function Reminders() {
   const resetForm = () => {
     setTitle('')
     setDescription('')
-    setReminderType('Interview')
+    setReminderType('')
     setReminderDate('')
     setEditingId(null)
   }
@@ -57,8 +57,8 @@ function Reminders() {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (!title.trim() || !reminderDate) {
-      setError('Please enter a title and reminder date.')
+    if (!title.trim() || !reminderType || !reminderDate) {
+      setError('Please enter a title, select a reminder type, and choose a reminder date.')
       return
     }
 
@@ -200,6 +200,7 @@ function Reminders() {
   )
 
   const filteredReminders = sortedReminders.filter((reminder) => {
+    if (filter === '' || filter === 'All') return true
     if (filter === 'Pending') return !reminder.is_completed
     if (filter === 'Completed') return reminder.is_completed
     if (filter === 'Overdue') return isOverdue(reminder)
@@ -281,7 +282,11 @@ function Reminders() {
               <select
                 value={reminderType}
                 onChange={e => setReminderType(e.target.value)}
+                required
               >
+                <option value="" disabled>
+                  Select reminder type
+                </option>
                 <option value="Interview">Interview</option>
                 <option value="Deadline">Deadline</option>
                 <option value="Follow-up">Follow-up</option>
@@ -345,6 +350,9 @@ function Reminders() {
             value={filter}
             onChange={e => setFilter(e.target.value)}
           >
+            <option value="" disabled>
+              Select reminder filter
+            </option>
             <option value="All">All Reminders</option>
             <option value="Pending">Pending</option>
             <option value="Completed">Completed</option>

@@ -2,17 +2,21 @@
 .applications-page {
   padding: 40px;
   background: #f4f7fb;
+  color: #172554;
   min-height: 100vh;
+  text-align: center;
   font-family: Arial, sans-serif;
 }
 
 .applications-page h1,
-.applications-page h2 {
-  color: #172554;
+.applications-page h2,
+.applications-page h3,
+.applications-page h4 {
+  color: #172554 !important;
 }
 
 .page-subtitle {
-  color: #64748b;
+  color: #475569 !important;
   margin-bottom: 30px;
 }
 
@@ -20,7 +24,8 @@
 
 .application-form-card,
 .application-card {
-  background: white;
+  background: #ffffff;
+  color: #172554;
   padding: 25px;
   border-radius: 12px;
   margin-bottom: 25px;
@@ -40,7 +45,7 @@
 }
 
 .application-form-card label {
-  color: #334155;
+  color: #334155 !important;
   font-weight: bold;
 }
 
@@ -49,16 +54,29 @@
 .application-form-card textarea {
   width: 100%;
   padding: 12px;
+  color: #0f172a !important;
+  background: #ffffff !important;
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 15px;
-  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.application-form-card input::placeholder,
+.application-form-card textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.application-form-card select option {
+  color: #0f172a;
+  background: #ffffff;
 }
 
 .application-form-card button {
   padding: 13px;
   background: #2563eb;
-  color: white;
+  color: #ffffff !important;
   border: none;
   border-radius: 7px;
   cursor: pointer;
@@ -79,7 +97,7 @@
 .status-label {
   display: inline-block;
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #1d4ed8 !important;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 13px;
@@ -87,11 +105,11 @@
 }
 
 .application-card h3 {
-  color: #172554;
+  color: #172554 !important;
 }
 
 .application-card p {
-  color: #64748b;
+  color: #475569 !important;
 }
 
 .applications-list {
@@ -113,7 +131,7 @@
   padding: 10px 20px;
   border: none;
   border-radius: 7px;
-  color: white;
+  color: #ffffff !important;
   cursor: pointer;
   font-weight: bold;
 }
@@ -142,11 +160,22 @@
 .application-filters input,
 .application-filters select {
   padding: 12px 15px;
+  color: #0f172a !important;
+  background: #ffffff !important;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 15px;
-  background: white;
   outline: none;
+}
+
+.application-filters input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.application-filters select option {
+  color: #0f172a;
+  background: #ffffff;
 }
 
 .application-filters input {
@@ -176,18 +205,19 @@
 }
 
 .applications-heading h2 {
+  color: #172554 !important;
   margin-bottom: 5px;
 }
 
 .applications-heading p {
-  color: #64748b;
+  color: #475569 !important;
   font-size: 13px;
 }
 
 .view-toggle {
   display: flex;
   gap: 8px;
-  background: white;
+  background: #ffffff;
   padding: 5px;
   border-radius: 9px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -198,14 +228,14 @@
   border: none;
   border-radius: 7px;
   background: transparent;
-  color: #475569;
+  color: #334155 !important;
   cursor: pointer;
   font-weight: bold;
 }
 
 .view-toggle button.active-view {
   background: #2563eb;
-  color: white;
+  color: #ffffff !important;
 }
 
 .view-toggle button:hover:not(.active-view) {
@@ -245,7 +275,7 @@
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: #172554;
+  color: #172554 !important;
 }
 
 .kanban-status-dot {
@@ -256,8 +286,8 @@
 }
 
 .kanban-count {
-  background: white;
-  color: #334155;
+  background: #ffffff;
+  color: #334155 !important;
   padding: 4px 9px;
   border-radius: 20px;
   font-size: 12px;
@@ -271,7 +301,8 @@
 }
 
 .kanban-card {
-  background: white;
+  background: #ffffff;
+  color: #172554;
   padding: 15px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -279,27 +310,27 @@
 }
 
 .kanban-card h4 {
-  color: #172554;
+  color: #172554 !important;
   font-size: 16px;
   margin-bottom: 8px;
 }
 
 .kanban-card p {
-  color: #64748b;
+  color: #475569 !important;
   font-size: 13px;
   margin-bottom: 10px;
 }
 
 .kanban-date {
   display: block;
-  color: #64748b;
+  color: #64748b !important;
   font-size: 11px;
   margin-bottom: 15px;
 }
 
 .kanban-card label {
   display: block;
-  color: #475569;
+  color: #334155 !important;
   font-size: 12px;
   font-weight: bold;
   margin-bottom: 6px;
@@ -310,10 +341,15 @@
   padding: 9px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
-  background: white;
-  color: #334155;
+  background: #ffffff !important;
+  color: #334155 !important;
   font-size: 12px;
   cursor: pointer;
+}
+
+.kanban-card select option {
+  color: #0f172a;
+  background: #ffffff;
 }
 
 .kanban-card select:disabled {
@@ -323,7 +359,7 @@
 
 .kanban-card small {
   display: block;
-  color: #2563eb;
+  color: #1d4ed8 !important;
   margin-top: 7px;
 }
 
@@ -338,7 +374,7 @@
 
 .kanban-empty {
   text-align: center;
-  color: #94a3b8;
+  color: #64748b !important;
   font-size: 13px;
   padding: 25px 5px;
 }
